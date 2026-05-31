@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: mart_sales_summary
+    description: >
+      Aggregated sales summary by month, region, and product.
+      This is the final reporting layer — the primary data source for Power BI dashboards.
+      Built on top of int_sales_enriched. Materialized as a table for query performance.
+    columns:
+      - name: order_month
+        description: "First day of the calendar month the orders were placed. Derived using DATE_TRUNC on order_date."
+        tests:
+          - not_null
+      - name: region
+        description: "Geographic sales region. One of: North, South, East, West."
+        tests:
+          - not_null
+      - name: product
+        description: "Product name. One of: Laptop, Mouse, Keyboard, Monitor."
+        tests:
+          - not_null
+      - name: total_orders
+        description: "Count of distinct orders for this month/region/product combination."
+        tests:
+          - not_null
+      - name: total_units_sold
+        description: "Total quantity of units sold for this month/region/product combination."
+        tests:
+          - not_null
+      - name: total_revenue
+        description: "Total revenue in USD. Calculated as SUM(quantity * unit_price). Rounded to 2 decimal places."
+        tests:
+          - not_null
+      - name: avg_order_value
+        description: "Average revenue per order in USD. Calculated as AVG(quantity * unit_price). Rounded to 2 decimal places."
+        tests:
+          - not_null

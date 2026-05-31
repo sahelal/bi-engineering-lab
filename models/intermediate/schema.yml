@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: int_sales_enriched
+    description: >
+      Enriched sales data with derived business metrics.
+      Adds total_order_value and order_month to the staging layer.
+      No aggregations — row-level calculations only.
+    columns:
+      - name: order_id
+        description: "Unique order identifier. Passed through from stage_sales."
+      - name: total_order_value
+        description: "Revenue for this order line. Calculated as quantity * unit_price."
+      - name: order_month
+        description: "Calendar month of the order. Derived using DATE_TRUNC(order_date, MONTH)."

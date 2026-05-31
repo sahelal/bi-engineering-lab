@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: raw
+    dataset: raw
+    tables:
+      - name: sales-gcs
+        loaded_at_field: CAST(order_date AS TIMESTAMP)
+        freshness:
+          warn_after:
+            count: 24
+            period: hour
+          error_after:
+            count: 48
+            period: hour
+      - name: customers

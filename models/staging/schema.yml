@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stage_sales
+    description: >
+      Cleaned and type-cast raw sales data loaded from Google Cloud Storage.
+      This is the entry point of the dbt pipeline. No business logic is applied here —
+      only data type casting, trimming, and column renaming.
+    columns:
+      - name: order_id
+        description: "Unique identifier for each sales order. Source: raw.sales-gcs"
+        tests:
+          - not_null
+          - unique
+      - name: customer_name
+        description: "Full name of the customer. Trimmed of whitespace."
+        tests:
+          - not_null
+      - name: product
+        description: "Product purchased. One of: Laptop, Mouse, Keyboard, Monitor."
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - Laptop
+                - Mouse
+                - Keyboard
+                - Monitor
+      - name: quantity
+        description: "Number of units ordered. Cast to INTEGER."
+        tests:
+          - not_null
+      - name: unit_price
+        description: "Price per single unit in USD. Cast to FLOAT64."
+        tests:
+          - not_null
+      - name: order_date
+        description: "Date the order was placed. Cast to DATE."
+        tests:
+          - not_null
+      - name: region
+        description: "Geographic sales region. One of: North, South, East, West."
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - North
+                - South
+                - East
+                - West
